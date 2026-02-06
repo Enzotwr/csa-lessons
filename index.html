@@ -1,0 +1,38 @@
+
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:#f4f8fc;}
+.card{background:white;padding:20px;border-radius:12px;max-width:900px;margin:auto;}
+button{padding:10px 14px;margin:6px;border-radius:8px;border:0;background:#2B7BBB;color:white;}
+</style>
+</head>
+<body>
+<div class="card">
+<h2 id="title"></h2>
+<p id="subtitle"></p>
+<h3 id="stepTitle"></h3>
+<p id="stepText"></p>
+<img id="img" style="max-width:100%;border-radius:10px"/>
+<br>
+<button onclick="back()">Back</button>
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+const DATA={"brand": "Cognitive Systems Academy\u2122", "program": "AI & Coding Systems", "lesson": {"title": "Year 1 \u00b7 Week 1 \u2014 Talking Character", "subtitle": "Interactive Scratch build lesson", "estimated": "20\u201335 min", "skills": ["Events", "Looks", "Debugging"], "steps": [{"title": "Open Scratch", "text": "Go to Scratch \u2192 click Create.", "blockImage": "blocks/step1.png", "hint": "Use browser version if app not installed.", "check": "Scratch opened."}, {"title": "Add Event block", "text": "Drag 'when green flag clicked'.", "blockImage": "blocks/step2.png", "hint": "Events tab is yellow.", "check": "Block added."}, {"title": "Add Say block", "text": "Add 'say Hello for 2 seconds'.", "blockImage": "blocks/step3.png", "hint": "Looks tab is purple.", "check": "Sprite speaks."}]}};
+let i=0;
+function render(){
+ document.getElementById("title").innerText=DATA.lesson.title;
+ document.getElementById("subtitle").innerText=DATA.lesson.subtitle;
+ document.getElementById("stepTitle").innerText=DATA.lesson.steps[i].title;
+ document.getElementById("stepText").innerText=DATA.lesson.steps[i].text;
+ document.getElementById("img").src=DATA.lesson.steps[i].blockImage;
+}
+function next(){ if(i<DATA.lesson.steps.length-1) i++; render(); }
+function back(){ if(i>0) i--; render(); }
+render();
+</script>
+</body>
+</html>
